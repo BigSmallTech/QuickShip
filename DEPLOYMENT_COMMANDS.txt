@@ -1,0 +1,115 @@
+═══════════════════════════════════════════════════════════════
+  QuickShip - GitHub & Deployment Commands
+═══════════════════════════════════════════════════════════════
+
+OPTION 1: Automatic Deployment (Easiest)
+─────────────────────────────────────────────────────────────
+
+Run this single command from the project directory:
+
+    ./deploy.sh
+
+This will automatically:
+• Configure Git
+• Add your GitHub remote
+• Commit all files
+• Push to GitHub
+
+
+OPTION 2: Manual Git Commands
+─────────────────────────────────────────────────────────────
+
+Step 1: Configure Git (first time only)
+────────────────────────────────────────
+git config user.name "YourName"
+git config user.email "your-email@example.com"
+
+
+Step 2: Initialize and Connect to GitHub
+────────────────────────────────────────
+git branch -M main
+git remote add origin https://github.com/BigSmallTech/QuickShip.git
+
+
+Step 3: Commit and Push
+────────────────────────────────────────
+git add .
+git commit -m "Initial commit - QuickShip MVP"
+git push -u origin main
+
+
+AFTER PUSHING TO GITHUB
+─────────────────────────────────────────────────────────────
+
+Option A: Deploy to Netlify (Recommended)
+────────────────────────────────────────
+1. Go to https://netlify.com
+2. Click "Add new site" → "Import an existing project"
+3. Select GitHub → Authorize Netlify
+4. Choose "BigSmallTech/QuickShip"
+5. Build settings:
+   • Build command: (leave empty)
+   • Publish directory: .
+6. Click "Deploy site"
+7. ✅ Live in 30 seconds!
+
+Your site will be at: https://your-site-name.netlify.app
+
+
+Option B: Deploy to Vercel
+────────────────────────────────────────
+1. Go to https://vercel.com
+2. Click "Add New" → "Project"
+3. Import "BigSmallTech/QuickShip"
+4. Framework: Other
+5. Root Directory: ./
+6. Click "Deploy"
+7. ✅ Live in 30 seconds!
+
+Your site will be at: https://quickship.vercel.app
+
+
+Option C: GitHub Pages
+────────────────────────────────────────
+1. Go to https://github.com/BigSmallTech/QuickShip
+2. Click Settings → Pages
+3. Source: main branch
+4. Folder: / (root)
+5. Click Save
+6. ✅ Live at https://bigsmaltech.github.io/QuickShip
+
+
+UPDATING YOUR SITE (Future Changes)
+─────────────────────────────────────────────────────────────
+
+Whenever you make changes to your code:
+
+git add .
+git commit -m "Description of changes"
+git push
+
+Netlify/Vercel will auto-deploy the updates!
+
+
+TROUBLESHOOTING
+─────────────────────────────────────────────────────────────
+
+"Permission denied" when pushing to GitHub?
+→ Set up SSH keys or use Personal Access Token
+  See: https://docs.github.com/en/authentication
+
+"Repository not found"?
+→ Make sure the repo exists at github.com/BigSmallTech/QuickShip
+→ Check you have write access
+
+Deployment failing?
+→ Check deployment logs in Netlify/Vercel dashboard
+→ Verify index.html is in root directory
+
+
+QUESTIONS?
+─────────────────────────────────────────────────────────────
+
+See docs/DEPLOYMENT.md for detailed instructions!
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,125 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║         🚀 QuickShip - QUICK START GUIDE                     ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+GET YOUR SITE LIVE IN 5 MINUTES
+─────────────────────────────────────────────────────────────────
+
+STEP 1: Download Your Files
+─────────────────────────────────────────────────────────────────
+Your complete project is ready in the 'quickship-project' folder.
+
+
+STEP 2: Push to GitHub
+─────────────────────────────────────────────────────────────────
+
+Open Terminal/Command Prompt and run:
+
+    cd /path/to/quickship-project
+    ./deploy.sh
+
+Or manually:
+
+    git init
+    git branch -M main
+    git remote add origin https://github.com/BigSmallTech/QuickShip.git
+    git add .
+    git commit -m "Initial commit - QuickShip MVP"
+    git push -u origin main
+
+
+STEP 3: Deploy (Choose One)
+─────────────────────────────────────────────────────────────────
+
+🟢 NETLIFY (Easiest):
+   → Go to netlify.com
+   → "Add new site" → Import from GitHub
+   → Select QuickShip repo
+   → Deploy!
+   → Live at: quickship.netlify.app
+
+🟣 VERCEL (Great for future expansion):
+   → Go to vercel.com
+   → "New Project" → Import from GitHub
+   → Select QuickShip repo
+   → Deploy!
+   → Live at: quickship.vercel.app
+
+🔵 GITHUB PAGES (Free & simple):
+   → Go to github.com/BigSmallTech/QuickShip
+   → Settings → Pages
+   → Source: main, Folder: / (root)
+   → Save!
+   → Live at: bigsmaltech.github.io/QuickShip
+
+
+WHAT YOU GET
+─────────────────────────────────────────────────────────────────
+
+✅ Customer quote form with international shipping
+✅ Real-time price comparison
+✅ Admin dashboard to track quotes
+✅ Mobile-responsive design
+✅ Auto-deployment (updates deploy automatically)
+✅ Free SSL certificate
+✅ Custom domain ready
+
+
+CUSTOMIZE YOUR RATES
+─────────────────────────────────────────────────────────────────
+
+Edit index.html, find this section (around line 650):
+
+    const carriers = [
+        {
+            name: 'FedEx',
+            baseCost: 0.45,  // ← Change this
+            transitDays: 2,
+        },
+        ...
+    ];
+
+Change the baseCost to match your discounted carrier rates!
+
+
+TEST YOUR SITE
+─────────────────────────────────────────────────────────────────
+
+1. Fill out a quote
+2. Click "Admin Login" to see the quote in your dashboard
+3. Try booking to test the contact form
+4. Test on mobile
+
+
+NEXT STEPS
+─────────────────────────────────────────────────────────────────
+
+📊 Add Google Analytics
+   → Track visitor behavior
+   → See which quotes convert
+
+🔒 Add Admin Password
+   → Protect your dashboard
+   → See README.md for quick fix
+
+💳 Phase 2: Payment Processing
+   → See docs/roadmap.html
+   → Stripe integration coming next
+
+
+NEED HELP?
+─────────────────────────────────────────────────────────────────
+
+📖 Full docs: README.md
+🚀 Deployment guide: docs/DEPLOYMENT.md
+🗺️  Roadmap: docs/roadmap.html
+📋 Commands: DEPLOYMENT_COMMANDS.txt
+
+
+═══════════════════════════════════════════════════════════════════
+
+Ready to ship? 📦 Run ./deploy.sh and go live!
+
+═══════════════════════════════════════════════════════════════════

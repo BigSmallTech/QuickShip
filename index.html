@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipQuick - Instant Freight Quotes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E55A2B;
+            --secondary: #004E89;
+            --secondary-light: #1A659E;
+            --accent: #FFB627;
+            --text-dark: #1a1a1a;
+            --text-mid: #4a4a4a;
+            --text-light: #7a7a7a;
+            --bg-light: #fafafa;
+            --bg-white: #ffffff;
+            --border: #e0e0e0;
+            --success: #06D6A0;
+            --fastest: #FF006E;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Epilogue', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav button {
+            background: none;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Epilogue', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        nav button:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+        
+        .hero .highlight {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-mid);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Quote Form Card */
+        .quote-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+        }
+        
+        .form-section h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-mid);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Epilogue', sans-serif;
+            transition: all 0.2s;
+            background: var(--bg-white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .dimension-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Epilogue', sans-serif;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        /* Results */
+        .results {
+            display: none;
+        }
+        
+        .results.active {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .results-header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 0;
+        }
+        
+        .results-header h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .results-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .quote-options {
+            background: var(--bg-white);
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        
+        .quote-option {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .quote-option:last-child {
+            border-bottom: none;
+        }
+        
+        .quote-option:hover {
+            background: #f8f9fa;
+        }
+        
+        .quote-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-cheapest {
+            background: var(--success);
+            color: white;
+        }
+        
+        .badge-fastest {
+            background: var(--fastest);
+            color: white;
+        }
+        
+        .carrier-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .carrier-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            border: 2px solid var(--border);
+        }
+        
+        .carrier-details h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+        
+        .carrier-details .service-type {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .delivery-info {
+            text-align: center;
+        }
+        
+        .delivery-time {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .delivery-label {
+            font-size: 0.875rem;
+            color: var(--text-mid);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .price-info {
+            text-align: right;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+        
+        .price-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+        
+        .btn-book {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Epilogue', sans-serif;
+            margin-top: 1rem;
+        }
+        
+        .btn-book:hover {
+            background: var(--secondary-light);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-header {
+            background: var(--secondary);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .stat-label {
+            color: var(--text-mid);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .quotes-table {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        
+        .table-header {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .table-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: var(--bg-light);
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--text-mid);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .status-new {
+            background: #FFE5E5;
+            color: #D32F2F;
+        }
+        
+        .status-contacted {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+        
+        .contact-form {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .modal-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Epilogue', sans-serif;
+            margin-right: 1rem;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .quote-option {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .delivery-info,
+            .price-info {
+                text-align: left;
+            }
+            
+            .quote-badge {
+                position: static;
+                display: inline-block;
+                margin-bottom: 1rem;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.875rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" onclick="showQuoteForm(); return false;">
+                <span class="logo-icon">📦</span>
+                <span>ShipQuick</span>
+            </a>
+            <nav>
+                <button onclick="toggleAdmin()">Admin Login</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Customer Quote Form -->
+        <div id="quoteSection">
+            <div class="hero">
+                <h1>Ship Smarter, <span class="highlight">Save More</span></h1>
+                <p>Compare rates from top carriers instantly. Get the best price and fastest delivery for your shipment.</p>
+            </div>
+
+            <div class="quote-card">
+                <form id="quoteForm">
+                    <div class="form-section">
+                        <h3>📍 Origin Address</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="originCity" placeholder="Toronto" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Province/State</label>
+                                <input type="text" id="originState" placeholder="ON" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postal/ZIP Code</label>
+                                <input type="text" id="originPostal" placeholder="M5H 2N2" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <select id="originCountry" required>
+                                    <option value="">Select country...</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="US">United States</option>
+                                    <option value="MX">Mexico</option>
+                                    <option value="GB">United Kingdom</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="IT">Italy</option>
+                                    <option value="ES">Spain</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="CN">China</option>
+                                    <option value="IN">India</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="ZA">South Africa</option>
+                                    <option value="AE">United Arab Emirates</option>
+                                    <option value="SG">Singapore</option>
+                                    <option value="KR">South Korea</option>
+                                    <option value="NL">Netherlands</option>
+                                    <option value="SE">Sweden</option>
+                                    <option value="CH">Switzerland</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>📍 Destination Address</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="destCity" placeholder="Los Angeles" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Province/State</label>
+                                <input type="text" id="destState" placeholder="CA" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postal/ZIP Code</label>
+                                <input type="text" id="destPostal" placeholder="90001" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <select id="destCountry" required>
+                                    <option value="">Select country...</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="US">United States</option>
+                                    <option value="MX">Mexico</option>
+                                    <option value="GB">United Kingdom</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="IT">Italy</option>
+                                    <option value="ES">Spain</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="CN">China</option>
+                                    <option value="IN">India</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="ZA">South Africa</option>
+                                    <option value="AE">United Arab Emirates</option>
+                                    <option value="SG">Singapore</option>
+                                    <option value="KR">South Korea</option>
+                                    <option value="NL">Netherlands</option>
+                                    <option value="SE">Sweden</option>
+                                    <option value="CH">Switzerland</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>📦 Package Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Weight (lbs)</label>
+                                <input type="number" id="weight" placeholder="25" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Dimensions (inches)</label>
+                                <div class="dimension-group">
+                                    <input type="number" id="length" placeholder="L" min="1" required>
+                                    <input type="number" id="width" placeholder="W" min="1" required>
+                                    <input type="number" id="height" placeholder="H" min="1" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Get Instant Quotes 🚀</button>
+                </form>
+            </div>
+
+            <div class="results" id="results">
+                <div class="results-header">
+                    <h2>Your Shipping Options</h2>
+                    <p>Sorted by best value - choose what works for you</p>
+                </div>
+                <div class="quote-options" id="quoteOptions">
+                    <!-- Results will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage quotes and track conversions</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalQuotes">0</div>
+                    <div class="stat-label">Total Quotes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="todayQuotes">0</div>
+                    <div class="stat-label">Today's Quotes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="conversions">0</div>
+                    <div class="stat-label">Conversions</div>
+                </div>
+            </div>
+
+            <div class="quotes-table">
+                <div class="table-header">
+                    <h3>Recent Quote Requests</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date/Time</th>
+                            <th>Route</th>
+                            <th>Weight</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotesTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-light); padding: 2rem;">
+                                No quotes yet. Start by getting a quote!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <h3>Complete Your Booking</h3>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="customerName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="customerEmail" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="customerPhone" placeholder="(555) 123-4567" required>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
+                    <button class="btn-primary" onclick="submitBooking()" style="margin-top: 0;">Submit Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample carrier data with your discounted rates
+        const carriers = [
+            {
+                name: 'FedEx',
+                service: 'Express',
+                baseCost: 0.45,
+                transitDays: 2,
+                logo: 'FEDEX'
+            },
+            {
+                name: 'DHL',
+                service: 'Express Worldwide',
+                baseCost: 0.42,
+                transitDays: 2,
+                logo: 'DHL'
+            },
+            {
+                name: 'UPS',
+                service: 'Ground',
+                baseCost: 0.35,
+                transitDays: 5,
+                logo: 'UPS'
+            },
+            {
+                name: 'FedEx',
+                service: 'Ground',
+                baseCost: 0.32,
+                transitDays: 5,
+                logo: 'FEDEX'
+            },
+            {
+                name: 'UPS',
+                service: 'Express',
+                baseCost: 0.48,
+                transitDays: 1,
+                logo: 'UPS'
+            }
+        ];
+
+        let currentQuoteData = null;
+        let quotes = JSON.parse(localStorage.getItem('quotes')) || [];
+
+        // Quote Form Submission
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                originCity: document.getElementById('originCity').value,
+                originState: document.getElementById('originState').value,
+                originPostal: document.getElementById('originPostal').value,
+                originCountry: document.getElementById('originCountry').value,
+                destCity: document.getElementById('destCity').value,
+                destState: document.getElementById('destState').value,
+                destPostal: document.getElementById('destPostal').value,
+                destCountry: document.getElementById('destCountry').value,
+                weight: parseFloat(document.getElementById('weight').value),
+                length: parseFloat(document.getElementById('length').value),
+                width: parseFloat(document.getElementById('width').value),
+                height: parseFloat(document.getElementById('height').value)
+            };
+
+            currentQuoteData = formData;
+            generateQuotes(formData);
+        });
+
+        function generateQuotes(data) {
+            // Calculate dimensional weight
+            const dimWeight = (data.length * data.width * data.height) / 166;
+            const billableWeight = Math.max(data.weight, dimWeight);
+
+            // Generate quotes for all carriers
+            const quoteResults = carriers.map(carrier => {
+                const basePrice = billableWeight * carrier.baseCost;
+                const finalPrice = basePrice * 1.25; // Your markup
+                
+                return {
+                    carrier: carrier.name,
+                    service: carrier.service,
+                    logo: carrier.logo,
+                    price: finalPrice,
+                    transitDays: carrier.transitDays,
+                    deliveryDate: getDeliveryDate(carrier.transitDays)
+                };
+            });
+
+            // Sort by price (cheapest first)
+            quoteResults.sort((a, b) => a.price - b.price);
+
+            // Find cheapest and fastest
+            const cheapest = quoteResults[0];
+            const fastest = quoteResults.reduce((min, quote) => 
+                quote.transitDays < min.transitDays ? quote : min
+            );
+
+            displayQuotes(quoteResults, cheapest, fastest, data);
+            saveQuoteToAdmin(data, quoteResults);
+        }
+
+        function getDeliveryDate(days) {
+            const date = new Date();
+            date.setDate(date.getDate() + days);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+
+        function displayQuotes(results, cheapest, fastest, formData) {
+            const container = document.getElementById('quoteOptions');
+            container.innerHTML = '';
+
+            results.forEach(quote => {
+                const isCheapest = quote === cheapest;
+                const isFastest = quote === fastest;
+                
+                const optionHTML = `
+                    <div class="quote-option">
+                        ${isCheapest ? '<div class="quote-badge badge-cheapest">💰 Cheapest</div>' : ''}
+                        ${isFastest && !isCheapest ? '<div class="quote-badge badge-fastest">⚡ Fastest</div>' : ''}
+                        
+                        <div class="carrier-info">
+                            <div class="carrier-logo">${quote.logo}</div>
+                            <div class="carrier-details">
+                                <h3>${quote.carrier}</h3>
+                                <div class="service-type">${quote.service}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-info">
+                            <div class="delivery-time">${quote.transitDays}d</div>
+                            <div class="delivery-label">Delivery by ${quote.deliveryDate}</div>
+                        </div>
+                        
+                        <div class="price-info">
+                            <div class="price">$${quote.price.toFixed(2)}</div>
+                            <div class="price-label">Total Cost</div>
+                            <button class="btn-book" onclick="openBookingModal('${quote.carrier}', '${quote.service}', ${quote.price})">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.innerHTML += optionHTML;
+            });
+
+            document.getElementById('results').classList.add('active');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveQuoteToAdmin(data, results) {
+            const originCountryName = document.getElementById('originCountry').selectedOptions[0].text;
+            const destCountryName = document.getElementById('destCountry').selectedOptions[0].text;
+            
+            const quote = {
+                id: Date.now(),
+                timestamp: new Date().toISOString(),
+                route: `${data.originCity}, ${data.originState}, ${originCountryName} → ${data.destCity}, ${data.destState}, ${destCountryName}`,
+                weight: data.weight,
+                quotes: results,
+                status: 'new',
+                customer: null
+            };
+
+            quotes.unshift(quote);
+            localStorage.setItem('quotes', JSON.stringify(quotes));
+            updateAdminDashboard();
+        }
+
+        function openBookingModal(carrier, service, price) {
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function submitBooking() {
+            const name = document.getElementById('customerName').value;
+            const email = document.getElementById('customerEmail').value;
+            const phone = document.getElementById('customerPhone').value;
+
+            if (!name || !email || !phone) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Update the most recent quote with customer info
+            if (quotes.length > 0) {
+                quotes[0].customer = { name, email, phone };
+                quotes[0].status = 'contacted';
+                localStorage.setItem('quotes', JSON.stringify(quotes));
+            }
+
+            closeBookingModal();
+            alert('🎉 Booking request submitted! We\'ll contact you shortly at ' + email);
+            
+            // Clear form
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerEmail').value = '';
+            document.getElementById('customerPhone').value = '';
+        }
+
+        function toggleAdmin() {
+            const quoteSection = document.getElementById('quoteSection');
+            const adminPanel = document.getElementById('adminPanel');
+            
+            if (adminPanel.classList.contains('active')) {
+                adminPanel.classList.remove('active');
+                quoteSection.style.display = 'block';
+            } else {
+                adminPanel.classList.add('active');
+                quoteSection.style.display = 'none';
+                updateAdminDashboard();
+            }
+        }
+
+        function showQuoteForm() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('quoteSection').style.display = 'block';
+        }
+
+        function updateAdminDashboard() {
+            const today = new Date().toDateString();
+            const todayQuotes = quotes.filter(q => 
+                new Date(q.timestamp).toDateString() === today
+            ).length;
+            
+            const conversions = quotes.filter(q => q.customer !== null).length;
+
+            document.getElementById('totalQuotes').textContent = quotes.length;
+            document.getElementById('todayQuotes').textContent = todayQuotes;
+            document.getElementById('conversions').textContent = conversions;
+
+            // Update table
+            const tbody = document.getElementById('quotesTableBody');
+            
+            if (quotes.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-light); padding: 2rem;">
+                            No quotes yet. Start by getting a quote!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = quotes.slice(0, 10).map(quote => {
+                const date = new Date(quote.timestamp);
+                const customerInfo = quote.customer 
+                    ? `${quote.customer.name}<br><small>${quote.customer.email}</small>`
+                    : '<em style="color: var(--text-light);">Not provided</em>';
+                
+                return `
+                    <tr>
+                        <td>${date.toLocaleDateString()} ${date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                        <td>${quote.route}</td>
+                        <td>${quote.weight} lbs</td>
+                        <td>${customerInfo}</td>
+                        <td><span class="status-badge status-${quote.status}">${quote.status}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Initialize admin dashboard on load
+        updateAdminDashboard();
+    </script>
+</body>
+</html>
